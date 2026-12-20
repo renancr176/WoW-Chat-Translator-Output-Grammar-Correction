@@ -95,6 +95,11 @@ fix("The my character died.", "My character died.")
 fix("I like to play of tank.", "I like to play as a tank.")
 fix("Stand behind of the boss.", "Stand behind the boss.")
 fix("the the boss", "the boss")
+fix("I want go to the dungeon.", "I want to go to the dungeon.")
+fix("I managed do without needing to kick you.", "I managed to do without needing to kick you.")
+fix("We need kill the boss.", "We need to kill the boss.")
+fix("Try kill the adds first.", "Try to kill the adds first.")
+fix("I'm going kill him.", "I'm going to kill him.")
 fix("\194\191You can help me with the quest?", "Can you help me with the quest?")
 fix("\194\191What you want?", "What do you want?")
 
@@ -119,6 +124,8 @@ for _, s in ipairs({
   "lol", "gg wp", "ty", "brb", "afk 5 min", "wts [Linen Cloth] 5g", "lf2m hc", "inv pls",
   "Anyone up for a dungeon?", "Who has the key?", "What does he do?", "He does it every day.",
   "That's a good idea.", "It works.", "It doesn't work.", "Nothing works.", "Everyone knows that.",
+  "I need help.", "Need heal pls.", "Need kick on the caster.", "I want food.", "Need summon.", "Need roll on the sword.",
+  "I want to go.", "Going home.", "I'm going to kill him.", "Need res.", "I need a break.",
 }) do same(s) end
 
 -- 3. O motor completo -------------------------------------------------------------------------------

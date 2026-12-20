@@ -468,6 +468,28 @@ rule("forma-base", function(ctx)
   end
 end)
 
+-- verbo + infinitivo sem "to": "I want go" -> "I want to go", "managed do" -> "managed to do"
+local WANT_TO = ns.set([[
+want wants wanted need needs needed try tries tried going decide decides decided hope hopes hoped learn learns
+learned forget forgot plan plans planned manage manages managed
+]])
+-- depois de need / want estas palavras costumam ser substantivo: "I need help", "need heal", "need kick"
+local NOUNISH = ns.set([[
+help heal buff res rez summon invite port boost carry rest break change drink fix kick pull run drop cast dps
+heals buffs fight trade roll sleep repair loot pass
+]])
+rule("infinitivo-to", function(ctx)
+  local ws = ctx.words
+  for j = 1, #ws do
+    local v = nextW(ctx, j)
+    if v and WANT_TO[ws[j].l] and (VERBS[v.l] or v.l == "do" or v.l == "be") and not NOUNISH[v.l]
+       and not Words.ROLES[v.l] then
+      before(ctx, j + 1, "to")
+      return
+    end
+  end
+end)
+
 -- negativa dupla: "nobody saw nothing" -> "nobody saw anything"
 rule("negativa-dupla", function(ctx)
   local ws = ctx.words

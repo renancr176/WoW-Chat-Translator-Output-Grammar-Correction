@@ -36,11 +36,13 @@ These are real outputs from the Chat-Translator 0.9.5 engine. "Before" is the ou
 | ¿Puedes ayudarme con la misión? (es) | ¿You can help me with the quest? | Can you help me with the quest? |
 | Este jefe es el más difícil. (es) | This boss is the more hard. | This boss is the hardest. |
 | Me voy a casa. (es) | I'm going to house. | I'm going home. |
+| Quiero ir a la mazmorra. (es) | I want go to the dungeon. | I want to go to the dungeon. |
 
 ### Rules
 
 - **Agreement:** he/she/it + verb with -s; he has / they are / I'm not. After did/doesn't/can the verb goes back to its base form ("didn't went" → "didn't go").
 - **Questions:** moves the auxiliary to the front ("you can" → "can you"), adds do/does/did ("you want?" → "do you want?") and fixes where/what/who/how questions.
+- **Infinitive:** "I want go" → "I want to go", "managed do" → "managed to do" (but "I need help", "need heal" and "need roll" stay as they are).
 - **Indirect questions:** "know where is the vendor" → "know where the vendor is".
 - **Double negatives:** "nobody … nothing" → "nobody … anything".
 - **Articles:** a/an, and an article before roles and classes ("need tank" → "need a tank", "as evoker" → "as an evoker").
@@ -54,7 +56,7 @@ Item links, textures, colors, `{rt1}` and text in square brackets are never chan
 
 Every rule is also tested against **correct** English, which must stay unchanged:
 
-- **193 tests.** Wrong sentences with their exact expected output. Correct sentences that must not change, including tricky ones like "Let it go", "Who wants to come?", "We need more good players", "I have 20 years of experience", "anyone know?" and "everyone roll". Portuguese and Spanish sentences run through the full engine.
+- **209 tests.** Wrong sentences with their exact expected output. Correct sentences that must not change, including tricky ones like "Let it go", "Who wants to come?", "We need more good players", "I have 20 years of experience", "anyone know?" and "everyone roll". Portuguese and Spanish sentences run through the full engine.
 - **English from the dictionaries.** The fixer runs over the 20,759 English phrases and glosses in Chat-Translator's 10 language packs. Only 0.49% change, and each of those changes was reviewed. They are sentence fragments where the fix is also correct, such as "need tank" → "need a tank".
 - **Chat corpus.** Of 84 chat sentences that were not used to write the rules, 11 changed, all for the better, and none got worse.
 - If a rule fails in game, the addon turns itself off for the session and chat keeps the original translation. The numbers Chat-Translator uses to decide whether to show a translation are left untouched.
@@ -116,6 +118,7 @@ Os exemplos estão na [tabela da seção em inglês](#what-it-fixes). Resumo das
 
 - **Concordância:** he/she/it + verbo com -s; he has / they are / I'm not; depois de did/doesn't/can o verbo volta para a forma base ("didn't went" → "didn't go").
 - **Perguntas:** inverte o verbo auxiliar ("you can" → "can you"), põe do/does/did ("you want?" → "do you want?") e corrige perguntas com where/what/who/how.
+- **Infinitivo:** "I want go" → "I want to go" (mas "I need help", "need heal" e "need roll" ficam como estão).
 - **Pergunta indireta:** "know where is the vendor" → "know where the vendor is".
 - **Negativa dupla:** "nobody … nothing" → "nobody … anything".
 - **Artigos:** a/an; artigo antes de papel e classe ("need tank" → "need a tank").
@@ -126,7 +129,7 @@ Links de item, texturas, cores, `{rt1}` e textos entre colchetes nunca são alte
 
 ### Confiabilidade
 
-- **193 testes:** frases com erro, frases corretas que não podem mudar e frases em português e espanhol passando pelo tradutor completo.
+- **209 testes:** frases com erro, frases corretas que não podem mudar e frases em português e espanhol passando pelo tradutor completo.
 - **Inglês dos 10 dicionários do Chat-Translator:** em 20.759 frases em inglês, só 0,49% mudam, e todas essas mudanças foram revisadas.
 - **Corpus de chat:** em 84 frases que não foram usadas para criar as regras, 11 mudaram, todas para melhor, e nenhuma piorou.
 - Se uma regra der erro no jogo, o addon se desliga na sessão e o chat continua com a tradução original. Custo: cerca de 0,1 ms por linha.
@@ -178,13 +181,13 @@ Solo mira el inglés, así que funciona con **cualquier idioma de origen**: espa
 | Me voy a casa. | I'm going to house. | I'm going home. |
 | Explícame. | Explain me. | Explain to me. |
 
-Reglas: concordancia verbal, preguntas (do/does/did y orden del verbo), preguntas indirectas, doble negación, artículos (a/an y "a tank"), comparativos, expresiones y preposiciones. También quita los signos ¿ y ¡ del inglés. Más ejemplos en la [tabla de la sección en inglés](#what-it-fixes).
+Reglas: concordancia verbal, preguntas (do/does/did y orden del verbo), infinitivo ("I want go" → "I want to go"), preguntas indirectas, doble negación, artículos (a/an y "a tank"), comparativos, expresiones y preposiciones. También quita los signos ¿ y ¡ del inglés. Más ejemplos en la [tabla de la sección en inglés](#what-it-fixes).
 
 Los enlaces de objetos, texturas, colores, `{rt1}` y el texto entre corchetes nunca se modifican.
 
 ### Fiabilidad
 
-- **193 pruebas:** frases con errores, frases correctas que no deben cambiar y frases en español y portugués pasando por el traductor completo.
+- **209 pruebas:** frases con errores, frases correctas que no deben cambiar y frases en español y portugués pasando por el traductor completo.
 - **Inglés de los 10 diccionarios de Chat-Translator:** de 20.759 frases en inglés, solo cambia el 0,49 %, y se revisó cada uno de esos cambios.
 - Si una regla falla en el juego, el addon se desactiva durante la sesión y el chat sigue con la traducción original. Coste: unos 0,1 ms por línea.
 
