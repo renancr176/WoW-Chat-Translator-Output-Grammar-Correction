@@ -7,3 +7,6 @@ tools/logo_preview.png
 
 __pycache__/
 *.pyc
+
+# configurações locais do Claude Code (as skills e o CLAUDE.md vão para o git)
+.claude/settings.local.json
