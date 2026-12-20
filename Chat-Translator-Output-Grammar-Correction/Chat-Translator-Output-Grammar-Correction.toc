@@ -1,0 +1,13 @@
+## Interface: 11509, 16001, 20506, 50504, 120100, 120107
+## Title: Chat-Translator - Output Grammar Correction
+## Notes: Fixes the grammar of the English that Chat-Translator produces (any language -> English).
+## Notes-ptBR: Corrige a gramática do inglês que o Chat-Translator produz (qualquer idioma -> inglês).
+## Version: 0.1.0
+## Dependencies: ChatTranslator
+## OptionalDeps: Chat-Translator-Spelling-Correction-PT-BR, Chat-Translator-Spelling-Correction-ES
+## SavedVariables: ChatTranslatorGrammarDB
+## IconTexture: Interface\AddOns\Chat-Translator-Output-Grammar-Correction\Media\logo
+
+Data\Words.lua
+Fix.lua
+Core.lua

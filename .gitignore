@@ -1,0 +1,9 @@
+# pacote gerado por build.py (vai para o CurseForge, não para o git)
+dist/
+*.zip
+
+# pré-visualização gerada por tools/make_logo.py
+tools/logo_preview.png
+
+__pycache__/
+*.pyc
