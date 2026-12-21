@@ -20,6 +20,8 @@ Versão atual: veja o `.toc` e o topo do `CHANGELOG.md`.
 python tests/runlua.py tests/compat.lua ../ChatTranslator-0.9.5 .
 python tests/runlua.py tests/test.lua   ../ChatTranslator-0.9.5 . ../Chat-Translator-Spelling-Correction-PT-BR   # 0 falhas
 python tests/runlua.py tests/corpus.lua ../ChatTranslator-0.9.5 .                                           # referência: 101 de 20.759 (0,49%)
+python tests/runlua.py tests/spell.lua  ../ChatTranslator-0.9.5 . pt 42                                     # se mexeu na ortografia: ~81% certo, 3–4% errado
+python tests/runlua.py tests/spell.lua  ../ChatTranslator-0.9.5 . pt frases                                 # ≤ 7 mudanças fora da lista
 ```
 
 Se algum número de referência mudou, explique ao usuário por quê. Atualize os números no CLAUDE.md e no README.
@@ -49,7 +51,7 @@ Coloque a seção nova **no topo**, logo abaixo de `# Changelog`, no mesmo forma
 
 O README tem a seção principal em **English**, depois **Português** e **Español**. Atualize nas três:
 - a lista de regras;
-- os números ("209 tests" e a taxa de falsos positivos do corpus);
+- os números ("225 tests", a taxa de falsos positivos do corpus e os números da ortografia);
 - os comandos.
 
 ## 5. .toc

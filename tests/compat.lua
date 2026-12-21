@@ -10,13 +10,17 @@ local ADDON = "Chat-Translator-Output-Grammar-Correction"
 local PACKS = { "ChatTranslator_ptBR", "ChatTranslator_esES" }
 local API = {
   { "Engine.Translate", "function" }, { "Data.Get", "function" },
+  { "Engine.EN_IRREGULAR", "table", true }, { "Utf8.Normalize", "function", true },
 }
-local PACK_TABLES = {
-  pt = { { "slang", "table" }, { "phrases", "table" }, { "enPhrases", "table" } },
-  es = { { "slang", "table" }, { "phrases", "table" }, { "enPhrases", "table" } },
-}
-local TRANSLATE_SAMPLES = { { "ele não sabe", "pt", "en" }, { "él no sabe", "es", "en" }, { "hello", "en", "pt" } }
-local STATS_FIELDS = { { "changed", "boolean", true } }
+-- Spell.lua usa, do pacote do idioma de destino: enRu e enSlang (vocabulário inglês que o pacote traduz),
+-- enPhrases (frequência das palavras), slang/lemmas/forms (palavra do próprio idioma não é erro de inglês)
+local function packTables() return {
+  { "enRu", "table" }, { "enSlang", "table" }, { "enPhrases", "table" },
+  { "slang", "table" }, { "lemmas", "table" }, { "forms", "table" }, { "phrases", "table" },
+} end
+local PACK_TABLES = { pt = packTables(), es = packTables() }
+local TRANSLATE_SAMPLES = { { "ele não sabe", "pt", "en" }, { "él no sabe", "es", "en" }, { "can you hlep me", "en", "pt" } }
+local STATS_FIELDS = { { "unknownList", "table" }, { "changed", "boolean", true } }
 local NEEDS_TOKENIZE = false
 
 local function run(path, ...)

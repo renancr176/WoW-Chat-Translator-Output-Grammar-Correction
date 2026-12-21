@@ -1,6 +1,6 @@
 ---
 name: ajustar-regras
-description: Use quando o inglês de saída (tradução X→en) ainda sai com erro de gramática, quando uma regra deste complemento muda inglês que já estava certo (falso positivo), ou quando o usuário pedir uma regra nova de gramática do inglês. Ensina onde a regra entra em Fix.lua, como usar as listas de Data/Words.lua e como provar no corpus que não há falsos positivos.
+description: Use quando o inglês de saída (tradução X→en) ainda sai com erro de gramática, quando uma regra deste complemento muda inglês que já estava certo (falso positivo), quando o usuário pedir uma regra nova de gramática do inglês, ou quando a correção ortográfica do inglês recebido (en→X) corrige errado, deixa de corrigir um erro ou muda uma palavra certa. Ensina onde a regra entra (Fix.lua / Spell.lua), como usar as listas de Data/Words.lua e Data/Typos.lua e como provar que não há falsos positivos.
 ---
 
 # Corrigir ou adicionar uma regra de gramática do inglês
@@ -38,7 +38,7 @@ Lembre que a saída X→en é **pivô** para linhas recebidas. Uma regra que est
 
 ```
 python tests/runlua.py tests/test.lua   - .                                                                 # só regras: 167 ok
-python tests/runlua.py tests/test.lua   ../ChatTranslator-0.9.5 . ../Chat-Translator-Spelling-Correction-PT-BR  # 209 ok
+python tests/runlua.py tests/test.lua   ../ChatTranslator-0.9.5 . ../Chat-Translator-Spelling-Correction-PT-BR  # 225 ok
 python tests/runlua.py tests/corpus.lua ../ChatTranslator-0.9.5 .                                          # referência: 101 de 20.759 (0,49%)
 ```
 
@@ -50,6 +50,37 @@ Rode também os testes dos complementos PT-BR e ES, que passam por este compleme
 
 Mostre ao usuário uma tabela antes → depois com saídas reais.
 
-## 4. Depois
+## 4. Ortografia do inglês recebido (Spell.lua)
+
+**Reproduzir:**
+- `Spell.CorrectWord(D, palavra)` com o pacote de destino (`ChatTranslator.Data.Get("pt")`);
+- ou `Engine.Translate(frase, "en", "pt")`, olhando `st.spellEN` e `st.beforeSpellEN`.
+
+Antes de chamar `CorrectWord` sozinho, chame uma vez `Spell.Fix("x", D, {"x"}, Engine.EN_IRREGULAR)`, que é o que configura `EN_IRREGULAR` (o `tests/spell.lua` faz isso).
+
+**Onde mexer:**
+
+| Problema | Onde |
+|---|---|
+| Erro comum que a edição de 1 letra não acha ou acha errado ("becuase", "definately", "dont") | `Data/Typos.lua` → `FIX`. A correção precisa ser traduzível pelo pacote, senão é ignorada |
+| Palavra inglesa certa sendo "corrigida" ("form" → "from", "else" → "ele") | `Data/Typos.lua` → `VALID`. Escreva à mão; **nunca** copie listas dos dados do Chat-Translator (licença CC BY-SA) |
+| Nome do jogo sendo corrigido | `VALID`. Se for nome com maiúscula, veja a detecção de nomes em `Spell.Fix` |
+| Empate decidido errado ("bos" → "box") | `Data/Typos.lua` → `COMMON` (palavras frequentes ganham +30 de peso) |
+| Risada ou interjeição sendo corrigida | `Data/Typos.lua` → `LAUGH` (padrões Lua) |
+| Tipo de erro ou proteção (sufixo, primeira letra, vogal, empate) | `Spell.lua` → `candidates` / `correctWord`. Os fatores (`F_SWAP`, `F_DOUBLE`, …) e as proteções estão documentados no topo do arquivo |
+
+**Medir.** Toda mudança em `Spell.lua` ou `Typos.lua` passa por:
+
+```
+python tests/runlua.py tests/spell.lua ../ChatTranslator-0.9.5 . pt 42        # e 7, 2026; e es 42
+python tests/runlua.py tests/spell.lua ../ChatTranslator-0.9.5 . pt frases     # e es, de, fr, it, ru, pl
+python tests/runlua.py tests/test.lua  ../ChatTranslator-0.9.5 . ../Chat-Translator-Spelling-Correction-PT-BR
+```
+
+- **Referência:** estresse ~81% certo, 3–4% errado; falsos positivos ~3%; frases ≤ 7 mudanças fora da lista por idioma.
+- **Critério:** não aumentar o "errado", os falsos positivos nem as mudanças em frases corretas.
+- Prefira deixar uma palavra sem correção a arriscar trocar uma palavra certa. Use `iguais` para ver o que ficou sem correção e `lista` para ver as correções da `FIX`.
+
+## 5. Depois
 
 Para publicar, use a skill `nova-versao`. O CHANGELOG deste projeto é em **English, Português e Español**.

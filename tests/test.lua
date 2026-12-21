@@ -26,7 +26,9 @@ end
 -- 1 e 2: o corretor sozinho -------------------------------------------------------------------------
 local mine = {}
 run(projRoot .. "/" .. ADDON .. "/Data/Words.lua", ADDON, mine)
+run(projRoot .. "/" .. ADDON .. "/Data/Typos.lua", ADDON, mine)
 run(projRoot .. "/" .. ADDON .. "/Fix.lua", ADDON, mine)
+run(projRoot .. "/" .. ADDON .. "/Spell.lua", ADDON, mine)
 local Fix = mine.Fix
 
 local function fix(input, want)
@@ -199,6 +201,42 @@ if ctRoot and ctRoot ~= "-" then
   e2e("¿Sabes dónde está el vendedor?", "es", "Do you know where the salesman is?")
   e2e("Me voy a casa.", "es", "I'm going home.")
   e2e("Explícame.", "es", "Explain to me.")
+
+  -- 4. Ortografia do inglês recebido (inglês -> pt / es): resultado exato da tradução
+  local function inEn(text, lang, want, wantFixes)
+    local out, st = T(text, "en", lang)
+    local ok = want == nil or out == want
+    local got = {}
+    for _, f in ipairs(st.spellEN or {}) do got[#got + 1] = f[1] .. ">" .. f[2] end
+    if wantFixes ~= nil and table.concat(got, ",") ~= wantFixes then ok = false end
+    report(ok, text .. " [" .. lang .. "]", out .. (#got > 0 and ("   {" .. table.concat(got, ", ") .. "}") or "")
+      .. (ok and "" or ("   (esperado: " .. tostring(want) .. (wantFixes and (" {" .. wantFixes .. "}") or "") .. ")")))
+  end
+  print("\n== 4. Ortografia do inglês recebido (inglês -> português / espanhol) ==")
+  inEn("can you hlep me with this qeust?", "pt", "pode me ajudar com essa quest?", "hlep>help,qeust>quest")
+  inEn("can you hlep me with this qeust?", "es", "me puedes ayudar con esta misión?", "hlep>help,qeust>quest")
+  inEn("thanks for teh help", "es", "gracias por la ayuda", "teh>the")
+  if ptRoot and ptRoot ~= "" then
+    inEn("thanks for teh help", "pt", "obrigado pela ajuda", "")   -- o corretor PT-BR já traduz "teh": nada a fazer
+  else
+    inEn("thanks for teh help", "pt", "valeu pela ajuda", "teh>the")
+  end
+  inEn("she is the best heeler in the guild", "es", "ella es el mejor sanador en la hermandad", "heeler>healer")
+  inEn("i need a healr for the dungeon", "es", "necesito un sanador para la mazmorra", "healr>healer")
+  inEn("the tnak died agian", "es", "el tanque murió otra vez", "tnak>tank,agian>again")
+  inEn("definately need more dps", "pt", "definitivamente precisa de mais DPS", "definately>definitely")
+  inEn("pleeease help me", "pt", nil, "pleeease>please")
+  -- nada a corrigir: nomes, siglas, risadas, palavras de outro idioma, inglês certo que o pacote não tem
+  inEn("hahaha nice one Thrall", "pt", "hahaha boa Thrall", "")
+  inEn("LFM need tank wtb pots", "pt", "procuram mais precisa de tank compro poções", "")
+  inEn("obrigado guys", "pt", "obrigado galera", "")
+  inEn("I don't know either", "es", nil, "")
+  inEn("form a group", "pt", nil, "")
+  inEn("Lich King", "es", nil, "")
+  -- desligado: a tradução volta a ser a do Chat-Translator
+  ChatTranslatorGrammarDB.spell = false
+  inEn("can you hlep me with this qeust?", "pt", inner("can you hlep me with this qeust?", "en", "pt"), "")
+  ChatTranslatorGrammarDB.spell = true
 
   -- tempo por linha
   local t0 = os.clock()

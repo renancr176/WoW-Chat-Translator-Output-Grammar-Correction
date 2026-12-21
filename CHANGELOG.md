@@ -1,5 +1,31 @@
 # Changelog
 
+## 0.3.0
+
+**English**
+- New: spelling fix of the English other players type, before Chat-Translator translates it into your language (English → any language). A typo is not in the dictionary, so the word used to stay untranslated:
+  - "can you hlep me with this qeust?" → Portuguese "pode me ajudar com essa quest?" (before: "você pode hlep me com isso qeust?")
+  - "the tnak died agian" → Spanish "el tanque murió otra vez" (before: "el tnak murió agian")
+- It only fixes words the dictionary did not know, only accepts a correction your language pack can translate, and only counts likely typing mistakes (swapped letters, neighbouring key, doubled or missing letter). There is also a short list of common misspellings ("recieve", "becuase", "teh", "dont"). Names, acronyms, laughter and words in your own language are left alone.
+- Stress test with 2,000 random typos: about 81% fixed correctly, 3–4% fixed to a different word. Over 21,593 correct English sentences, 3 to 7 change per language.
+- `/ctgram spell` turns it on/off. `/ctgram test` also shows the spelling fix.
+
+**Português**
+- Novo: correção ortográfica do inglês que outros jogadores digitam, antes de o Chat-Translator traduzir para o seu idioma (inglês → qualquer idioma). Uma palavra com erro não está no dicionário, então ficava sem tradução:
+  - "can you hlep me with this qeust?" → "pode me ajudar com essa quest?" (antes: "você pode hlep me com isso qeust?")
+  - "the tnak died agian" → em espanhol "el tanque murió otra vez" (antes: "el tnak murió agian")
+- Só corrige palavras que o dicionário não conheceu, só aceita uma correção que o pacote do seu idioma traduz, e só erros de digitação prováveis (letras trocadas, tecla vizinha, letra dobrada ou faltando). Há também uma lista curta de erros comuns ("recieve", "becuase", "teh", "dont"). Nomes, siglas, risadas e palavras do seu idioma ficam como estão.
+- Teste de estresse com 2.000 erros aleatórios: cerca de 81% corrigidos certo, 3–4% viram outra palavra. Em 21.593 frases em inglês correto, mudam de 3 a 7 por idioma.
+- `/ctgram ortografia` liga/desliga. `/ctgram teste` também mostra a correção ortográfica.
+
+**Español**
+- Nuevo: corrección ortográfica del inglés que escriben otros jugadores, antes de que Chat-Translator lo traduzca a tu idioma (inglés → cualquier idioma). Una palabra con errata no está en el diccionario y se quedaba sin traducir:
+  - "the tnak died agian" → "el tanque murió otra vez" (antes: "el tnak murió agian")
+  - "she is the best heeler in the guild" → "ella es el mejor sanador en la hermandad" (antes: "ella es el mejor heeler en la hermandad")
+- Solo corrige palabras que el diccionario no conocía, solo acepta una corrección que el paquete de tu idioma sabe traducir, y solo erratas probables (letras invertidas, tecla vecina, letra doble o que falta). También hay una lista corta de errores comunes ("recieve", "becuase", "teh", "dont"). Los nombres, las siglas, las risas y las palabras de tu idioma no se tocan.
+- Prueba de estrés con 2.000 erratas aleatorias: cerca del 81 % se corrige bien y el 3–4 % se cambia por otra palabra. En 21.593 frases en inglés correcto cambian de 3 a 7 por idioma.
+- `/ctgram spell` lo activa/desactiva. `/ctgram test` también muestra la corrección ortográfica.
+
 ## 0.2.0
 
 **English**
